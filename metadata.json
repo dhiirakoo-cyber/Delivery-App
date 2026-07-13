@@ -1,0 +1,6 @@
+{
+  "name": "Harar Express",
+  "description": "Fast • Safe • Smart Delivery application for Ethiopia, with instant bilingual support (Afaan Oromoo & English), interactive map simulations, dynamic fare estimates, and a smart AI delivery assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
