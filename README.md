@@ -155,3 +155,36 @@ To publish Harar Express on the Google Play Console:
 2.  **Configure Signings**: Configure signing variables inside the `signingConfigs` block of `app/build.gradle.kts` or supply them as environment variables (`KEYSTORE_PATH`, `STORE_PASSWORD`, `KEY_PASSWORD`) in your CI/CD pipeline.
 3.  **Configure targetSdk**: Verify `targetSdk = 36` to meet the latest Google Play policy requirements.
 4.  **Upload AAB**: Go to the Google Play Console, create a new release in the Production or Testing track, and upload the signed `.aab` file.
+
+---
+
+## 🐙 GitHub Upload & CI/CD Automation Guide
+
+### 1. Uploading to your GitHub Repository
+To initialize git and push the project to your GitHub account:
+```bash
+# Initialize local repository
+git init
+
+# Add all files to staging
+git add .
+
+# Create the first commit
+git commit -m "Initial release of Harar Express - Production Ready with AI, Maps, and Local DB"
+
+# Rename current branch to main
+git branch -M main
+
+# Link to your remote GitHub repository
+git remote add origin https://github.com/YOUR_USERNAME/harar-express-delivery.git
+
+# Push changes
+git push -u origin main
+```
+
+### 2. GitHub Actions Automation (CI/CD)
+The project is fully pre-configured with a powerful GitHub Actions workflow located at `.github/workflows/android.yml`.
+*   **Automatic Build Validation**: Every time you push code or open a pull request against the `main`/`master` branches, GitHub Actions will spin up a secure container.
+*   **JDK 17 Environment**: Setup with official Azul Zulu JDK 17 with automated Gradle caching for incredibly fast iteration times.
+*   **Artifact Upload**: Automatically builds debug APKs and production AAB bundles and stores them as downloadable build artifacts in your repository’s Actions panel.
+
